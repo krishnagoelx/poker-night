@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poker Night</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="home" class="screen">
+  <div class="card-panel">
+    <h1>♠ Poker Night ♥</h1>
+    <p class="sub">Texas Hold'em with your friends. No sign-up.</p>
+    <label>Your name<input id="name" maxlength="14" placeholder="Krishna" autocomplete="off"></label>
+    <button id="create" class="primary">Create a table</button>
+    <div class="or">or join one</div>
+    <div class="row"><input id="code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button id="join">Join</button></div>
+    <button id="resume" class="hidden">Resume my table</button>
+    <p id="homeErr" class="err"></p>
+    <p class="tiny">The person who creates the table is the host. Keep their tab open while you play.</p>
+  </div>
+</div>
+<div id="game" class="screen hidden">
+  <header>
+    <div><b id="roomLabel"></b> <button id="copy" class="small">Copy invite link</button></div>
+    <div id="status"></div>
+    <div><button id="soundBtn" class="small">🔊</button> <button id="leave" class="small">Leave</button></div>
+  </header>
+  <main>
+    <div id="table">
+      <div id="felt"></div>
+      <div id="center">
+        <div id="potLabel"></div>
+        <div id="board"></div>
+        <div id="resultLabel"></div>
+      </div>
+      <div id="seats"></div>
+    </div>
+    <aside id="side">
+      <div id="hostPanel" class="hidden"></div>
+      <div id="logWrap"><div class="h">Hand log</div><div id="log"></div></div>
+      <div id="chatWrap"><div class="h">Chat</div><div id="chat"></div>
+        <form id="chatForm"><input id="chatIn" maxlength="140" placeholder="Say something" autocomplete="off"><button>Send</button></form></div>
+    </aside>
+  </main>
+  <footer id="actions"></footer>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
